@@ -1,0 +1,115 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+
+\title{HE3002 Assignment 2}
+\author{(Khai) Nguyen Xuyen Chi, U2231330J}
+\date{8 October 2025}
+
+\begin{document}
+
+\maketitle
+
+\section*{Question 1}
+
+The left-hand side is a finite geometric series:
+$$S_n = 1 + \frac{1}{1 + i} + \frac{1}{(1 + i)^2} + \dots + \frac{1}{(1 + i)^{n-1}}$$
+
+Let the first term be denoted by $a = 1$, the common ratio be $r = \frac{1}{1 + i}$, and the number of terms be  $N = n$.
+
+The formula for a geometric series is:
+$$S_N = a \frac{1 - r^N}{1 - r}$$
+
+Substituting $a=1$, $r=\frac{1}{1+i}$, and $N=n$:
+$$S_n = 1 \cdot \frac{1 - \left(\frac{1}{1+i}\right)^n}{1 - \frac{1}{1+i}}$$
+$$S_n = \frac{1 - \frac{1}{(1+i)^n}}{1 - \frac{1}{1+i}}$$
+
+Therefore,
+$$V_t = z \left[ \frac{1 - [1/(1 + i)^n]}{1 - [1/(1 + i)]} \right]$$
+\hfill $\square$
+
+\section*{Quetsion 2}
+
+The left-hand side is an infinite geometric series:
+
+$$S = \frac{1}{1 + i} + \frac{1}{(1 + i)^2} + \dots$$
+
+{Let the first term be $a = \frac{1}{1 + i}$ and the common ratio be $r = \frac{1}{1 + i}$.}
+
+The formula for the sum of a convergent infinite geometric series ($|r| < 1$) is:
+$$S = \frac{a}{1 - r}$$
+
+Substituting $a$ and $r$,
+$$S = \frac{\frac{1}{1 + i}}{1 - \frac{1}{1 + i}}$$
+
+Hence,
+$$1 - \frac{1}{1 + i} = \frac{(1 + i) - 1}{1 + i} = \frac{i}{1 + i}$$
+
+$$S = \frac{\frac{1}{1 + i}}{\frac{i}{1 + i}} = \frac{1}{1 + i} \cdot \frac{1 + i}{i} = \frac{1}{i}$$
+
+Therefore,
+$$V_t = z \left[ \frac{1}{i} \right] = \frac{z}{i}$$
+\hfill $\square$
+
+\section*{Question 3}
+
+Let $i_{2t}$ be the two-year nominal interest rate, $i_t$ be the current one-year rate, $i^e_{t+1}$ be the expected one-year rate in one year, and $x$ be the term premium.
+
+\paragraph{Exact Formula:}
+%$$(1 + P_{2t})^2 = (1 + i_t)(1 + i^e_{t+1})(1 + x)$$
+$$i_{2t} = \sqrt{(1 + i_t)(1 + i^e_{t+1})(1 + x)} - 1$$
+
+\paragraph{Approximation Formula:}
+$$i_{2t} \approx \frac{1}{2}(i_t + i^e_{t+1} + x)$$
+
+\paragraph*{(a) $i_t = 2\%$ and $i^e_{t+1} = 3\%$ ($x = 0$)}
+\begin{align*} \text{Exact:} \quad i_{2t} &= \sqrt{(1 + 0.02)(1 + 0.03)} - 1 \\ &= \sqrt{1.0506} - 1 \approx 0.025298 \approx 2.53\% \\ \text{Approx.:} \quad i_{2t} &\approx \frac{0.02 + 0.03}{2} = 0.025 = 2.50\%\end{align*}
+
+\paragraph*{(b) $i_t = 2\%$ and $i^e_{t+1} = 10\%$ ($x = 0$)}
+\begin{align*} \text{Exact:} \quad i_{2t} &= \sqrt{(1 + 0.02)(1 + 0.10)} - 1 \\ &= \sqrt{1.122} - 1 \approx 0.059238 \approx 5.92\% \\ \text{Approx.:} \quad i_{2t} &\approx \frac{0.02 + 0.10}{2} = 0.06 = 6.00\%\end{align*}
+
+\paragraph*{(c) $i_t = 2\%$, $i^e_{t+1} = 3\%$, $x = 1\%$}
+\begin{align*} \text{Exact:} \quad i_{2t} &= \sqrt{(1 + 0.02)(1 + 0.03)(1 + 0.01)} - 1 \\ &= \sqrt{(1.0506)(1.01)} - 1 \\ &= \sqrt{1.061106} - 1 \approx 0.029996 \approx 3.00\% \\ \text{Approx.:} \quad i_{2t} &\approx \frac{0.02 + 0.03}{2} + 0.01 = 0.025 + 0.01 = 0.035 = 3.50\%\end{align*}
+
+\section*{Question 4}
+
+(a) If the stock was not assumed to be ex-dividend, the immediate dividend would also be part of the current stock price $Q_t$. As a result, the model cannot include the present value of the current dividend.
+\\
+(b) The one-period stock price equation is:
+$$Q_t = \frac{D^e_{t+1}}{(1 + i^1_t + x)} + \frac{Q^e_{t+1}}{(1 + i^1_t + x)}$$
+
+The first term is the Present Discounted Value (PDV) of the expected dividend, denoted by: $$\frac{D^e_{t+1}}{(1 + i^1_t + x)}$$
+
+The second term is the Present Discounted Value (PDV) of the expected selling price, denoted by: $$\frac{Q^e_{t+1}}{(1 + i^1_t + x)}$$
+\\
+(c)
+If $x$ increases, the denominator $(1 + i^1_t + x)$ increases, $Q_t$ \textbf{decrease}.
+\\
+(d) 
+If $i^1_t$ increases, the denominator $(1 + i^1_t + x)$ increases,  $Q_t$ \textbf{decreases}.
+\\
+(e) If $Q^e_{t+1}$ increases, the numerator of the second term increases, $Q_t$ \textbf{increases}.
+\\
+(f) The constant required rate of return is $k = i + x = 0.05 + 0.03 = 0.08$. The stock price equation is:
+$$Q_t = \sum_{n=1}^\infty \frac{D^e_{t+n}}{(1.08)^n}$$
+The coefficient of $D^e_{t+n}$ is $\frac{1}{(1.08)^n}$.
+\begin{itemize}
+    \item Coefficient on $D^e_{t+3}$:
+    $$\frac{1}{(1.08)^3} \approx \frac{1}{1.259712} \approx 0.79383$$
+    \item Coefficient on $D^e_{t+10}$:
+    $$\frac{1}{(1.08)^{10}} \approx \frac{1}{2.158925} \approx 0.46319$$
+\end{itemize}
+
+A $\$1$ expected increase in a dividend 3 years from now contributes $\approx \$0.79$ to $Q_t$, while a $\$1$ expected increase in a dividend 10 years from now contributes $\approx \$0.46$ to $Q_t$. The effect is smaller the further in the future.
+
+(g) The constant required rate of return is $k = i + x = 0.08 + 0.05 = 0.13$.
+The coefficient on $D^e_{t+n}$ is $\frac{1}{(1.13)^n}$.
+\begin{itemize}
+    \item \textbf{Coefficient on $D^e_{t+3}$:}
+    $$\frac{1}{(1.13)^3} \approx \frac{1}{1.442897} \approx 0.69305$$
+    \item \textbf{Coefficient on $D^e_{t+10}$:}
+    $$\frac{1}{(1.13)^{10}} \approx \frac{1}{3.394589} \approx 0.29458$$
+\end{itemize}
+
+Increasing the required return from $8\%$ to $13\%$ significantly \textbf{reduces} the present value of future dividends, especially the one further out (10 years).
+\end{document}
